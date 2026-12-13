@@ -1,5 +1,5 @@
 # syntax=docker/dockerfile:1
-FROM node:24-alpine AS build
+FROM node:24.24.0-alpine AS build
 WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci
@@ -10,7 +10,7 @@ RUN SHA="$GIT_SHA"; \
     if [ "$SHA" = dev ]; then SHA=$(find client server shared package-lock.json -type f -not -path '*/node_modules/*' | sort | xargs sha256sum | sha256sum | cut -c1-7); fi; \
     GIT_SHA=$SHA npm run build && GIT_SHA=$SHA npm test && echo "$SHA" > dist/build-sha
 
-FROM node:24-alpine
+FROM node:24.24.0-alpine
 LABEL org.opencontainers.image.title="BenchBet" \
       org.opencontainers.image.description="A betting game for friends on AI models, benchmarks and the next big release." \
       org.opencontainers.image.url="https://bet.logge.top" \
